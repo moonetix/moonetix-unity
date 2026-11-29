@@ -5,13 +5,13 @@
 [![CI](https://github.com/moonetix/moonetix-unity/actions/workflows/ci.yml/badge.svg)](https://github.com/moonetix/moonetix-unity/actions/workflows/ci.yml)
 [![Maintained by Moonetix](https://img.shields.io/badge/maintained%20by-Moonetix-004ABB)](https://moonetix.com)
 [![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE.md)
-[![UPM](https://img.shields.io/badge/UPM-com.moonetix.offerwall%202.0.1-222222)](https://docs.moonetix.com/unity-sdk#install)
+[![OpenUPM](https://img.shields.io/npm/v/com.moonetix.offerwall?label=openupm&registry_uri=https://package.openupm.com)](https://openupm.com/packages/com.moonetix.offerwall/)
 [![Docs](https://img.shields.io/badge/docs-docs.moonetix.com-004ABB)](https://docs.moonetix.com/unity-sdk)
 [![Unity 2022.3+](https://img.shields.io/badge/Unity-2022.3%20LTS%20%7C%206-222222)](https://moonetix.com/integrations/unity)
 
 This is the source of the `com.moonetix.offerwall` package for [Moonetix](https://moonetix.com). Inside, it calls the native Moonetix Android and iOS SDKs, so the offerwall screen, your top bar branding and store links behave exactly as in a native app. Moonetix is an affiliate network: players earn your in-game currency by completing offers, and you earn per completed offer.
 
-The contents match the released 2.0.2 package, including the iOS SDK binary. Games should install it from the Moonetix registry.
+The contents match the released 2.0.2 package, including the iOS SDK binary. Games should install it from [OpenUPM](https://openupm.com/packages/com.moonetix.offerwall/).
 
 > To run it you need your Moonetix App ID and API key: see [Sign up](#sign-up).
 
@@ -38,33 +38,30 @@ sequenceDiagram
     G->>W: Moonetix.Open(token)
     P->>W: Completes an offer
     W->>S: Signed postback (status 1 credited, 2 reversed)
-    S->>S: Verify hash, credit once per transaction_id
-    W-->>G: OnClosed
-    G->>S: Reload balance
+    S->>S: Verify hash, credit once per transactUnity 2022.3 LTS or Unity 6 (6000.0) or newer. The package is on [OpenUPM](https://openupm.com/packages/com.moonetix.offerwall/). With the [OpenUPM CLI](https://openupm.com/docs/getting-started-cli.html), run this in your project folder:
+
+```sh
+openupm add com.moonetix.offerwall
 ```
 
-## Quick start
-
-### 1. Install
-
-Unity 2022.3 LTS or Unity 6 (6000.0) or newer. The plugin is in the Moonetix package registry. Add the registry and the package to `Packages/manifest.json`:
+Without the CLI, add the registry and the package to `Packages/manifest.json`:
 
 ```json
 {
   "scopedRegistries": [
     {
-      "name": "Moonetix",
-      "url": "https://moonetix.com/upm",
+      "name": "package.openupm.com",
+      "url": "https://package.openupm.com",
       "scopes": ["com.moonetix"]
     }
   ],
   "dependencies": {
-    "com.moonetix.offerwall": "2.0.1"
+    "com.moonetix.offerwall": "2.0.2"
   }
 }
 ```
 
-You can also add the registry in Project Settings, Package Manager, and then install Moonetix Offerwall from My Registries in the Package Manager window. Prefer a file? Download [moonetix-unity-offerwall-2.0.1.tgz](https://moonetix.com/downloads/moonetix-unity-offerwall-2.0.1.tgz) and choose Install package from tarball in the Package Manager.
+You can also add the registry in Project Settings, Package Manager, and then install Moonetix Offerwall from My Registries in the Package Manager window. Prefer a file? Download [moonetix-unity-offerwall-2.0.1.tgz](https://moonetix.com/downloads/moonetix-unity-offerwall-2.0.1.tgz) and choose Install package from tarball in the Package Manager. The Moonetix registry at `https://moonetix.com/upm` keeps working for existing projects.
 
 | Platform | Status |
 | --- | --- |
