@@ -191,7 +191,7 @@ CI skips the binary download and runs `dotnet test "Tests~/DotNet" --filter "Nam
 3. In the dashboard, open Offerwalls, your offerwall, Integration, and click **Send a test postback**. You can also send one from the Postback section. Send status 1, then status 2 for the same player, and check that the balance goes up and back down.
 4. Test on a normal home or mobile connection. On a VPN, a proxy or a cloud device the offerwall shows a block page instead of offers.
 
-Clicks through the plugin show as `sdk` in the `{integration}` postback macro. For error codes and fixes, see [Troubleshooting](https://docs.moonetix.com/unity-sdk#troubleshooting) and [Testing](https://docs.moonetix.com/testing).
+Clicks through the plugin show as Mobile SDK in your dashboard. For error codes and fixes, see [Troubleshooting](https://docs.moonetix.com/unity-sdk#troubleshooting) and [Testing](https://docs.moonetix.com/testing).
 
 ## Further reading
 
